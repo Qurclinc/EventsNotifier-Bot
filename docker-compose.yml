@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:alpine
+    container_name: notifier_pg
+    env_file:
+      - .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data/pg_data
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+
+  redis:
+    image: redis:alpine
+    container_name: notifier_redis
+    env_file:
+      - .env
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
+
+  bot:
+    build: ./app
+    container_name: notifier_bot
+    env_file:
+      - .env
+
+
+volumes:
+  pg_data:
+  redis_data:
+
+networks:
+  backend:
